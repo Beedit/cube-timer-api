@@ -11,8 +11,9 @@
     "cleanBuild": "run-script-os",
     "cleanBuild:linux:darwin": "rm -rf dist && npm run build",
     "cleanBuild:win32": "rmdir /Q /S dist && npm run build",
-    "start": "node dist/index.js",
-    "dev": "npm run build && npm run start",
+    "start": "cross-env NODE_ENV=production npm run run",
+    "run": "node dist/index.js",
+    "dev": "npm run build && cross-env NODE_ENV=development npm run run",
     "docs": "typedoc"
   },
   "dependencies": {
@@ -30,6 +31,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.5",
     "@typescript/native": "npm:typescript@^7.0.2",
+    "cross-env": "^10.1.0",
     "eslint": "^10.13.0",
     "globals": "^17.13.0",
     "jiti": "^2.7.0",

@@ -3,11 +3,14 @@ import { createStatusJSON, handleCategory, handleCategoryCreation, handlePuzzle,
 import { Status } from "../enums/Status.js";
 import { db } from "../index.js";
 import { validationResult } from "express-validator";
+import logger from "../util/logger.js";
 
 export const categoryRouter = express.Router();
 
 categoryRouter.get("/all",
-    (_req: Request, res: Response) => {
+    (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         try {
             return res.send(createStatusJSON(Status.Success, db.getCategories()));
         } catch {
@@ -21,6 +24,8 @@ categoryRouter.post("/",
     handlePuzzle(),
     handleScrambleLength(),
     (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         const result = validationResult(req);
         if (result.isEmpty()) {
             const insertionResult = db.createCategory(req.body.category, req.body.puzzle, req.body.scrambleLength);
@@ -41,6 +46,8 @@ categoryRouter.post("/",
 categoryRouter.delete("/",
     handleCategory(),
     (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         const result = validationResult(req);
         if (result.isEmpty()) {
             const { status } = db.deleteCategory(req.body.category);

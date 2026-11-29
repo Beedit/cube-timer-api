@@ -3,6 +3,9 @@ import { Status } from "../enums/Status.js";
 import logger from "./logger.js";
 import { db } from "../index.js";
 
+export const isProduction = process.env["NODE_ENV"] === "production";
+export const isDevelopment = !isProduction;
+
 /**
  * Creates a JSON to send to the client based on a status provided
  * @param status The status to turn into a JSON

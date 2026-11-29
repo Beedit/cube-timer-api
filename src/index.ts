@@ -1,7 +1,7 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import cors from "cors";
 import logger from "./util/logger.js";
-import { createStatusJSON, exit, internalServerErrorJSON } from "./util/utilities.js";
+import { createStatusJSON, exit, internalServerErrorJSON, isDevelopment } from "./util/utilities.js";
 import { Status } from "./enums/Status.js";
 import { solveRouter } from "./routes/solve.js";
 import { Database } from "./classes/database.js";
@@ -54,7 +54,7 @@ app.use("/category", categoryRouter);
 /**
  * Version info for api
  */
-app.get("/version", (_req: Request, res: Response) => {
+app.get("/version", (res: Response) => {
     res.send(createStatusJSON(Status.Success, {
         name: process.env["npm_package_name"],
         version: process.env["npm_package_version"],
@@ -65,7 +65,7 @@ app.get("/version", (_req: Request, res: Response) => {
  *Unused methods and bad requests.
  */
 app.all("/{*splat}", (req, res) => {
-    res.send(`${req.method} not supported on ${req.path}\n`);
+    res.send(`${req.method} not supported on ${req.path}`);
 });
 
 /**
@@ -76,6 +76,9 @@ try {
         const status = await db.init();
         if (status === Status.Success) {
             logger.info(`Listening on port ${port}`);
+            if (isDevelopment) {
+                logger.debug("Running in development environment. Debug messages are enabled.");
+            }
         } else {
             throw new Error();
         }

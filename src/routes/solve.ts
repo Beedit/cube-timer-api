@@ -3,6 +3,7 @@ import { validationResult } from "express-validator";
 import { Status } from "../enums/Status.js";
 import { handleNote, handleScramble, createStatusJSON, internalServerErrorJSON, inputErrorJSON, handleId, handleDnf, handlePlusTwo, handleTime, handleDate, notFoundJSON, stringToBool, handleCategory, handleGetId } from "../util/utilities.js";
 import { db } from "../index.js";
+import logger from "../util/logger.js";
 
 export const solveRouter = express.Router();
 
@@ -10,6 +11,8 @@ solveRouter.put("/dnf",
     handleId(),
     handleDnf(),
     async (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         const result = validationResult(req);
         if (result.isEmpty()) {
             const { status } = db.setDnf(req.body.id, stringToBool(req.body.isDnf));
@@ -30,6 +33,8 @@ solveRouter.put("/plusTwo",
     handleId(),
     handlePlusTwo(),
     async (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         const result = validationResult(req);
         if (result.isEmpty()) {
             const { status } = db.setPlusTwo(req.body.id, req.body.plusTwo);
@@ -50,6 +55,8 @@ solveRouter.put("/note",
     handleId(),
     handleNote(false),
     async (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         const result = validationResult(req);
         if (result.isEmpty()) {
             const { status } = db.setNote(req.body.id, req.body.note);
@@ -70,6 +77,8 @@ solveRouter.put("/scramble",
     handleId(),
     handleScramble(),
     async (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         const result = validationResult(req);
         if (result.isEmpty()) {
             const { status } = db.setScramble(req.body.id, req.body.scramble);
@@ -89,6 +98,8 @@ solveRouter.put("/scramble",
 solveRouter.delete("/",
     handleId(),
     async (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         const result = validationResult(req);
         if (result.isEmpty()) {
             const { status } = db.deleteSolve(req.body.id);
@@ -112,6 +123,8 @@ solveRouter.post("/",
     handleScramble(),
     handleCategory(),
     async (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         const result = validationResult(req);
         if (result.isEmpty()) {
             const insertionResult = db.insertTime(req.body.time, req.body.date, req.body.scramble, req.body.category, req.body.note);
@@ -130,7 +143,9 @@ solveRouter.post("/",
 );
 
 solveRouter.get("/all",
-    (_req: Request, res: Response) => {
+    (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         try {
             return res.send(createStatusJSON(Status.Success, db.getTimes()));
         } catch {
@@ -142,6 +157,8 @@ solveRouter.get("/all",
 solveRouter.get("/",
     handleGetId(),
     (req: Request, res: Response) => {
+        logger.debug(req.body);
+
         try {
             const time = db.getTimeById(Number(req.query["id"] ?? -1));
             if (time.status == Status.Success) {
