@@ -73,16 +73,7 @@ export const handleCategoryCreation = () => body("category").isString().trim().e
 
 export const handleDnf = () => body("isDnf").isBoolean({ loose: true }).trim().escape().withMessage("Please provide a valid dnf status");
 
-export const handleScramble = () => {
-    return body("scramble").trim().isString().custom((input) => {
-        const regex = input.match(/(?!([0-9]|[UDLRFBMES' xyzw/+\-,()]|ALL|$))/img);
-        if (regex) {
-            return false;
-        } else {
-            return true;
-        }
-    }).escape().withMessage("Please provide a valid scramble");
-};
+export const handleScramble = () => body("scramble").trim().isString().escape().withMessage("Please provide a valid scramble");
 
 export const handleNote = (optional: boolean) => {
     if (optional) {

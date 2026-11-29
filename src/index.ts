@@ -54,7 +54,7 @@ app.use("/category", categoryRouter);
 /**
  * Version info for api
  */
-app.get("/version", (res: Response) => {
+app.get("/version", (_req: Request, res: Response) => {
     res.send(createStatusJSON(Status.Success, {
         name: process.env["npm_package_name"],
         version: process.env["npm_package_version"],
