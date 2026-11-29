@@ -74,7 +74,7 @@ export class Database {
                 resolve(Status.Success);
             } catch (err) {
                 resolve(Status.Fail);
-                logger.fatal(new Error(`Fatal error in initialisation of database: ${err}`));
+                logger.fatal(new Error(`Fatal error in initialisation of database: ${String(err)}`));
             }
         });
     }
@@ -105,7 +105,7 @@ export class Database {
                 return { status: Status.Fail };
             }
         } catch (err) {
-            logger.error(new Error(err as string));
+            logger.error(new Error(String(err)));
             return { status: Status.Fail };
         }
     }
@@ -131,7 +131,7 @@ export class Database {
             }
         } catch (err) {
             this.db.prepare("ROLLBACK").run();
-            logger.error(new Error(err as string));
+            logger.error(new Error(String(err)));
             return { status: Status.Fail };
         }
     }
@@ -146,9 +146,9 @@ export class Database {
 
         categoriesInitial.forEach((category) => {
             const c: Category = {
-                categoryName: category["categoryName"] as string,
-                puzzleType: category["puzzleType"] as string,
-                scrambleLength: category["scrambleLength"] as number,
+                categoryName: String(category["categoryName"]),
+                puzzleType: String(category["puzzleType"]),
+                scrambleLength: Number(category["scrambleLength"]),
             };
 
             categories.push(c);
@@ -181,7 +181,7 @@ export class Database {
                 return { status: Status.Fail };
             }
         } catch (err) {
-            logger.error(new Error(err as string));
+            logger.error(new Error(String(err)));
             return { status: Status.Fail };
         }
     }
@@ -197,14 +197,14 @@ export class Database {
 
         timesInitial.forEach((time) => {
             const t: Time = {
-                id: time["id"] as number,
-                time: time["time"] as number,
+                id: Number(time["id"]),
+                time: Number(time["time"]),
                 dnf: !!time["dnf"],
-                plusTwo: time["plusTwo"] as number,
-                date: time["date"] as number,
-                scramble: time["scramble"] as string,
-                note: time["note"] as string,
-                category: time["category"] as string,
+                plusTwo: Number(time["plusTwo"]),
+                date: Number(time["date"]),
+                scramble: String(time["scramble"]),
+                note: String(time["note"]),
+                category: String(time["category"]),
             };
 
             times.push(t);
@@ -229,14 +229,14 @@ export class Database {
 
         if (time) {
             const t: Time = {
-                id: time["id"] as number,
-                time: time["time"] as number,
+                id: Number(time["id"]),
+                time: Number(time["time"]),
                 dnf: !!time["dnf"],
-                plusTwo: time["plusTwo"] as number,
-                date: time["date"] as number,
-                scramble: time["scramble"] as string,
-                note: time["note"] as string,
-                category: time["category"] as string,
+                plusTwo: Number(time["plusTwo"]),
+                date: Number(time["date"]),
+                scramble: String(time["scramble"]),
+                note: String(time["note"]),
+                category: String(time["category"]),
             };
 
             return { status: Status.Success, result: t } as Result;
@@ -261,7 +261,7 @@ export class Database {
             }
             return { status: Status.NotFound } as Result;
         } catch (err) {
-            logger.error(new Error(err as string));
+            logger.error(new Error(String(err)));
             return { status: Status.Fail } as Result;
         }
     }
@@ -282,7 +282,7 @@ export class Database {
             }
             return { status: Status.NotFound } as Result;
         } catch (err) {
-            logger.error(new Error(err as string));
+            logger.error(new Error(String(err)));
             return { status: Status.Fail } as Result;
         }
     }
@@ -303,7 +303,7 @@ export class Database {
             }
             return { status: Status.NotFound } as Result;
         } catch (err) {
-            logger.error(new Error(err as string));
+            logger.error(new Error(String(err)));
             return { status: Status.Fail } as Result;
         }
     }
@@ -324,7 +324,7 @@ export class Database {
             }
             return { status: Status.NotFound } as Result;
         } catch (err) {
-            logger.error(new Error(err as string));
+            logger.error(new Error(String(err)));
             return { status: Status.Fail } as Result;
         }
     }
