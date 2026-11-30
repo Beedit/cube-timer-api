@@ -6,7 +6,7 @@ import { Status } from "./enums/Status.js";
 import { solveRouter } from "./routes/solve.js";
 import { Database } from "./classes/database.js";
 import { categoryRouter } from "./routes/category.js";
-
+import escape from "escape-html";
 /**
  * Default database for the app
  */
@@ -23,7 +23,7 @@ app.use(cors());
  * Log the request, ip and time when a request is made
  */
 app.use((req: Request, _res: Response, next: NextFunction) => {
-    logger.info(`Incoming ${req.method} request from ${req.ip} at ${new Date().toISOString()} on ${req.url}`);
+    logger.info(`Incoming ${req.method} request from ${String(req.ip)} at ${new Date().toISOString()} on ${req.url}`);
     next();
 });
 
@@ -33,12 +33,13 @@ app.use((req: Request, _res: Response, next: NextFunction) => {
 app.use((err: Error, _req: Request, res: Response, next: NextFunction) => {
     if (err instanceof SyntaxError && "body" in err) {
         return res.status(400).send(createStatusJSON(Status.Fail, "SyntaxError: JSON is malformed"));
-    } else if (err) {
+    } else if (err.message) {
         logger.error(err);
         return res.status(500).send(internalServerErrorJSON());
     } else {
-        return next();
+        next();
     }
+    return;
 });
 
 /**
@@ -65,24 +66,29 @@ app.get("/version", (_req: Request, res: Response) => {
  *Unused methods and bad requests.
  */
 app.all("/{*splat}", (req, res) => {
-    res.send(`${req.method} not supported on ${req.path}`);
+    res.send(`${escape(req.method)} not supported on ${escape(req.path)}`);
 });
 
 /**
  * Handling connections ot the server and exits
  */
 try {
-    app.listen(port, async () => {
-        const status = await db.init();
-        if (status === Status.Success) {
-            logger.info(`Listening on port ${port}`);
-            if (isDevelopment) {
-                logger.debug("Running in development environment. Debug messages are enabled.");
+    app.listen(port, () => {
+        const f = async () => {
+            const status = await db.init();
+            if (status === Status.Success) {
+                logger.info(`Listening on port ${port}`);
+                if (isDevelopment) {
+                    logger.debug("Running in development environment. Debug messages are enabled.");
+                }
+            } else {
+                throw new Error();
             }
-        } else {
-            throw new Error();
-        }
-    });
+        };
+
+        void f();
+    },
+    );
 } catch (error) {
     logger.fatal(new Error(String(error)));
 }

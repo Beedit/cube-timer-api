@@ -20,6 +20,7 @@
     "cors": "^2.8.6",
     "cstimer_module": "^0.1.5",
     "dotenv": "^18.0.9",
+    "escape-html": "^1.0.3",
     "express": "^5.3.0",
     "express-validator": "^7.3.2",
     "tslog": "^5.4.0"
@@ -28,6 +29,7 @@
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/cors": "^2.8.19",
+    "@types/escape-html": "^1.0.4",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.5",
     "@typescript/native": "npm:typescript@^7.0.2",
