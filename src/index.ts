@@ -7,6 +7,7 @@ import { solveRouter } from "./routes/solve.js";
 import { Database } from "./classes/database.js";
 import { categoryRouter } from "./routes/category.js";
 import escape from "escape-html";
+import { env } from "./util/env.js";
 /**
  * Default database for the app
  */
@@ -15,7 +16,6 @@ export const db = new Database("db.sqlite");
 /**
  * Express app setup
  */
-const port = 5000;
 const app = express();
 app.use(express.json());
 app.use(cors());
@@ -65,7 +65,7 @@ app.get("/version", (_req: Request, res: Response) => {
 /*
  *Unused methods and bad requests.
  */
-app.all("/{*splat}", (req, res) => {
+app.all("/{*splat}", (req: Request, res: Response) => {
     res.send(`${escape(req.method)} not supported on ${escape(req.path)}`);
 });
 
@@ -73,11 +73,11 @@ app.all("/{*splat}", (req, res) => {
  * Handling connections ot the server and exits
  */
 try {
-    app.listen(port, () => {
+    app.listen(env.PORT, () => {
         const f = async () => {
             const status = await db.init();
             if (status === Status.Success) {
-                logger.info(`Listening on port ${port}`);
+                logger.info(`Listening on port ${String(env.PORT)}`);
                 if (isDevelopment) {
                     logger.debug("Running in development environment. Debug messages are enabled.");
                 }

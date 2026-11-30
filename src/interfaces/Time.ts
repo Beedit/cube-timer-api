@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-return */
 /**
  * Represents a row of the times database
  */
@@ -22,7 +21,7 @@ export interface Time {
 // ESlint rule disabled because the point is literally to pass in any object of any type.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const isTime = (check: any): check is Time => {
-    return (
+    return Boolean(
         check
         && typeof check.id === "number"
         && typeof check.time === "number"
@@ -31,6 +30,6 @@ export const isTime = (check: any): check is Time => {
         && typeof check.date === "number"
         && typeof check.scramble === "string"
         && typeof check.note === "string"
-        && typeof check.category === "string"
+        && typeof check.category === "string",
     );
 };
