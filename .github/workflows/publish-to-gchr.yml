@@ -35,7 +35,7 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ghcr.io/beedit/docker-serve:latest
-            ghcr.io/beedit/docker-serve:${{ steps.vars.outputs.tag }}
+            ghcr.io/beedit/cube-timer-api:latest
+            ghcr.io/beedit/cube-timer-api:${{ steps.vars.outputs.tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
