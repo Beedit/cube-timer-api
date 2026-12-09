@@ -1,10 +1,9 @@
 import express, { type Request, type Response } from "express";
-import { createStatusJSON, handleCategory, handleCategoryCreation, handlePuzzle, handleScrambleLength, inputErrorJSON, internalServerErrorJSON, notFoundJSON } from "../util/utilities.js";
+import { createStatusJSON, handleCategory, handleCategoryCreation, handlePuzzle, handleScrambleLength, inputErrorJSON, internalServerErrorJSON, matchData, notFoundJSON } from "../util/utilities.js";
 import { Status } from "../enums/Status.js";
 import { db } from "../index.js";
-import { matchedData, validationResult } from "express-validator";
+import { validationResult } from "express-validator";
 import logger from "../util/logger.js";
-import type { RequestData } from "../types/RequestData.js";
 
 export const categoryRouter = express.Router();
 
@@ -28,7 +27,7 @@ categoryRouter.post("/",
         logger.debug(JSON.stringify(req.body));
 
         const result = validationResult(req);
-        const data = matchedData<RequestData>(req);
+        const data = matchData(req);
         if (result.isEmpty() && data.category && data.puzzle && data.scrambleLength) {
             const insertionResult = db.createCategory(data.category, data.puzzle, data.scrambleLength);
 
@@ -51,7 +50,7 @@ categoryRouter.delete("/",
         logger.debug(JSON.stringify(req.body));
 
         const result = validationResult(req);
-        const data = matchedData<RequestData>(req);
+        const data = matchData(req);
 
         if (result.isEmpty() && data.category) {
             const { status } = db.deleteCategory(data.category);

@@ -59,7 +59,7 @@ export class Database {
                         dnf INTEGER NOT NULL CHECK (dnf IN (0, 1)),
                         date INTEGER NOT NULL,
                         scramble TEXT NOT NULL,
-                        note TEXT NOT NULL,
+                        note TEXT,
                         category TEXT NOT NULL,
                         FOREIGN KEY (category) REFERENCES categories (categoryName) ON UPDATE CASCADE ON DELETE CASCADE
                     );

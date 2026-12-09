@@ -1,7 +1,9 @@
-import { body, query, Result, type ValidationError } from "express-validator";
+import { body, matchedData, query, Result, type ValidationError } from "express-validator";
 import { Status } from "../enums/Status.js";
 import logger from "./logger.js";
 import { db } from "../index.js";
+import type { RequestData } from "../types/RequestData.js";
+import { type Request } from "express";
 
 export const isProduction = process.env["NODE_ENV"] === "production";
 export const isDevelopment = !isProduction;
@@ -75,13 +77,7 @@ export const handleDnf = () => body("isDnf").isBoolean({ loose: true }).trim().e
 
 export const handleScramble = () => body("scramble").trim().isString().escape().withMessage("Please provide a valid scramble");
 
-export const handleNote = (optional: boolean) => {
-    if (optional) {
-        return body("note").optional().isString().trim().escape().withMessage("Please provide a valid note");
-    } else {
-        return body("note").isString().trim().escape().withMessage("Please provide a valid note");
-    }
-};
+export const handleNote = () => body("note").optional().isString().trim().escape().withMessage("Please provide a valid note");
 
 export const handleCategory = () => body("category").isString().trim().escape().custom((input) => {
     const categories = db.getCategories();
@@ -110,5 +106,9 @@ export const inputErrorJSON = (result: Result<ValidationError>) => createStatusJ
  * @returns Consistent HTTP 404 Not found response.
  */
 export const notFoundJSON = () => createStatusJSON(Status.NotFound);
+
+export const matchData = (req: Request) => {
+    return matchedData<RequestData>(req, { includeOptionals: true });
+};
 
 export { createStatusJSON, stringToBool, exit };
