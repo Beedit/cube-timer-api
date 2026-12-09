@@ -1,17 +1,20 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import cors from "cors";
 import logger from "./util/logger.js";
-import { createStatusJSON, exit, internalServerErrorJSON, isDevelopment } from "./util/utilities.js";
+import { createStatusJSON, exit, internalServerErrorJSON, isDevelopment, isProduction } from "./util/utilities.js";
 import { Status } from "./enums/Status.js";
 import { solveRouter } from "./routes/solve.js";
 import { Database } from "./classes/database.js";
 import { categoryRouter } from "./routes/category.js";
 import escape from "escape-html";
 import { env } from "./util/env.js";
+
+const databasePath = (isProduction) ? "/data/cta-db.sqlite" : "db.sqlite";
+
 /**
  * Default database for the app
  */
-export const db = new Database("db.sqlite");
+export const db = new Database(databasePath);
 
 /**
  * Express app setup
