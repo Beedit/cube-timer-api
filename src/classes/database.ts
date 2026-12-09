@@ -5,6 +5,7 @@ import type { Result } from "../interfaces/Result.js";
 import { isTime } from "../interfaces/Time.js";
 import logger from "../util/logger.js";
 import type { Category } from "../interfaces/Category.js";
+import { exit } from "../util/utilities.js";
 
 /**
  * The database class
@@ -74,7 +75,8 @@ export class Database {
                 resolve(Status.Success);
             } catch (err) {
                 resolve(Status.Fail);
-                logger.fatal(new Error(`Fatal error in initialisation of database: ${String(err)}`));
+                logger.fatal(`Fatal error in initialisation of database: ${String(err)}`);
+                exit();
             }
         });
     }

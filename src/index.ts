@@ -91,6 +91,7 @@ try {
     );
 } catch (error) {
     logger.fatal(new Error(String(error)));
+    exit();
 }
 
 process.on("SIGINT", (code) => {
