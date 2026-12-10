@@ -13,7 +13,7 @@
     "cleanBuild:win32": "rmdir /Q /S dist && npm run build",
     "start": "cross-env NODE_ENV=production npm run run",
     "run": "node dist/index.js",
-    "dev": "npm run build && cross-env NODE_ENV=development npm run run",
+    "dev": "cross-env NODE_ENV=development npx tsx .",
     "docs": "typedoc"
   },
   "dependencies": {
